@@ -9,115 +9,142 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17102b;--card:#221a3d;--card2:#2c2250;--text:#f4efff;--dim:#b4a9d6;--lilac:#b7a8ff;--peach:#ffc9a8;--mint:#8ff0c8;--rose:#ff8fb1;--line:#3a2f63;
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#17102b;--card:#221a3d;--card2:#2c2250;--text:#f4efff;--dim:#b4a9d6;--lilac:#b7a8ff;--peach:#ffc9a8;--mint:#8ff0c8;--rose:#ff8fb1;--amber:#ffd36b;--line:#3a2f63;
 --d:'Sora',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:1.05rem;line-height:1.65;-webkit-font-smoothing:antialiased;
-background-image:radial-gradient(circle at 12% -5%,rgba(183,168,255,.18),transparent 45%),radial-gradient(circle at 95% 30%,rgba(255,201,168,.08),transparent 40%)}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:1.05rem;line-height:1.65;-webkit-font-smoothing:antialiased;text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:4px}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav.top,footer{position:relative;z-index:1}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--lilac),var(--peach),var(--mint));transform-origin:left;transform:scaleX(0);z-index:50}
 .w{max-width:1120px;margin:0 auto;padding:0 1.5rem}
-nav.top{position:sticky;top:0;z-index:20;background:rgba(23,16,43,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav.top .w{display:flex;justify-content:space-between;align-items:center;height:3.6rem}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(23,16,43,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.top .w{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:3.6rem}
 .logo{font-family:var(--d);font-weight:800;text-decoration:none}
-.links{display:flex;gap:1.4rem;font-size:.92rem;font-weight:500}
-.links a{text-decoration:none;color:var(--dim)}.links a:hover{color:var(--text)}
-.hire{background:var(--peach);color:#2a1a10;padding:.4rem .9rem;border-radius:99px;text-decoration:none;font-weight:700;font-size:.88rem}
+.links{display:flex;gap:1.3rem;font-size:.92rem;font-weight:500}
+.links a{text-decoration:none;color:var(--dim);padding:.2rem 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.act{color:var(--text);border-color:var(--peach)}
+.kbd{font-family:var(--m);font-size:.74rem;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:.35rem .7rem;cursor:pointer}
+.kbd:hover{color:var(--text);border-color:var(--lilac)}
 
-/* hero */
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding:4.5rem 0 4rem}
-h1{font-family:var(--d);font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin-bottom:1.3rem}
-h1 span{background:linear-gradient(100deg,var(--lilac),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin-bottom:1.3rem;text-wrap:balance}
+h1 span{background:linear-gradient(100deg,var(--lilac),var(--peach),var(--mint),var(--lilac));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.role{font-family:var(--m);color:var(--mint);margin-bottom:1rem;min-height:1.6em}
+.role::after{content:"▍";animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 .lede{color:var(--dim);max-width:33rem;margin-bottom:1.6rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
-.chip{font-family:var(--m);font-size:.78rem;padding:.3rem .7rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .status{display:inline-flex;gap:.6rem;align-items:center;font-size:.92rem;color:var(--dim)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,240,200,.2)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(143,240,200,.2);animation:pu 2s infinite}@keyframes pu{50%{box-shadow:0 0 0 8px rgba(143,240,200,0)}}
+.btn{display:inline-block;margin-right:.6rem;margin-bottom:1.3rem;padding:.7rem 1.3rem;border-radius:99px;font-weight:700;text-decoration:none;background:var(--peach);color:#2a1a10;transition:transform .2s}
+.btn.g{background:transparent;color:var(--text);border:1px solid var(--lilac)}
 
-/* interactive terminal */
-.term{background:#0e0920;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.term{position:relative;background:#0e0920;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:2px solid transparent;
+background:linear-gradient(#0e0920,#0e0920) padding-box,conic-gradient(from var(--a),var(--lilac),var(--peach),var(--mint),var(--lilac)) border-box;animation:spin 8s linear infinite}
+@keyframes spin{to{--a:360deg}}
 .tbar{display:flex;gap:.4rem;padding:.7rem 1rem;background:var(--card);align-items:center}
-.tbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.tbar span{margin-left:auto;font-family:var(--m);font-size:.7rem;color:var(--dim)}
-#out{font-family:var(--m);font-size:.8rem;line-height:1.75;padding:1rem 1.1rem;height:300px;overflow-y:auto;white-space:pre-wrap;color:#e8e0ff}
+.tbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.tbar span{margin-left:auto;font-family:var(--m);font-size:.7rem;color:var(--dim)}
+#out{font-family:var(--m);font-size:.8rem;line-height:1.75;padding:1rem 1.1rem;height:290px;overflow-y:auto;white-space:pre-wrap;color:#e8e0ff}
 #out .p{color:var(--mint)}#out .h{color:var(--peach)}#out .d{color:var(--dim)}
 .prompt{display:flex;gap:.5rem;padding:.7rem 1.1rem;border-top:1px solid var(--line);font-family:var(--m);font-size:.82rem}
-.prompt label{color:var(--mint)}
-#cmd{flex:1;background:none;border:0;color:var(--text);font:inherit;outline:none}
+.prompt label{color:var(--mint)}#cmd{flex:1;background:none;border:0;color:var(--text);font:inherit;outline:none}
 .try{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1.1rem .9rem}
 .try button{font-family:var(--m);font-size:.72rem;background:var(--card2);color:var(--lilac);border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;cursor:pointer}
 .try button:hover{background:var(--lilac);color:#1b1235}
 
 section{padding:4.5rem 0}
 h2{font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.1;margin-bottom:.6rem}
-.sub{color:var(--dim);max-width:38rem;margin-bottom:2.5rem}
+.sub{color:var(--dim);max-width:40rem;margin-bottom:2.5rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+/* live dashboard simulator */
+.dash{display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.5rem}
+.panel h3{font-family:var(--d);font-size:1rem;margin-bottom:1rem;display:flex;gap:.6rem;align-items:center}
+.pill{font-family:var(--m);font-size:.7rem;border-radius:99px;padding:.15rem .6rem;background:rgba(143,240,200,.15);color:var(--mint)}
+.pill.warn{background:rgba(255,211,107,.18);color:var(--amber)}.pill.bad{background:rgba(255,143,177,.18);color:var(--rose);animation:pu2 1s infinite}.pill.sim{background:var(--card2);color:var(--dim)}
+@keyframes pu2{50%{opacity:.5}}
+.g{margin-bottom:1rem}
+.gh{display:flex;justify-content:space-between;font-family:var(--m);font-size:.78rem;margin-bottom:.3rem;color:var(--dim)}
+.gt{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.gf{height:100%;width:0;border-radius:99px;background:var(--mint);transition:width .9s,background .4s}
+.gf.w{background:var(--amber)}.gf.b{background:var(--rose)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.acts button{font-family:var(--b);font-weight:700;font-size:.88rem;border-radius:10px;border:1px solid var(--lilac);background:transparent;color:var(--text);padding:.5rem .9rem;cursor:pointer}
+.acts button:hover:not(:disabled){background:var(--lilac);color:#1b1235}
+.acts button:disabled{opacity:.35;cursor:not-allowed}
+.acts #trig{background:var(--rose);border-color:var(--rose);color:#2b0f19}
+#tick{font-family:var(--m);font-size:.78rem;line-height:1.7;height:250px;overflow-y:auto;color:var(--dim)}
+#tick div{padding:.15rem 0;border-bottom:1px dashed var(--line)}
+#tick .e{color:var(--rose)}#tick .o{color:var(--mint)}#tick .i{color:var(--amber)}
 
 /* case studies */
-.case{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem;margin-bottom:1.6rem}
-.case:nth-of-type(even){grid-template-columns:1.15fr 1fr}
-.case:nth-of-type(even) .copy{order:2}
+.case{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem;margin-bottom:1.6rem;transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s,opacity .7s}
+.case:nth-of-type(even){grid-template-columns:1.15fr 1fr}.case:nth-of-type(even) .copy{order:2}
+.case:hover{border-color:var(--lilac)}
 .tag{font-family:var(--m);font-size:.74rem;color:var(--peach);margin-bottom:.5rem}
 .case h3{font-family:var(--d);font-size:1.35rem;letter-spacing:-.02em;line-height:1.25;margin-bottom:.6rem}
-.case p{color:var(--dim);margin-bottom:.9rem}
-.stack{font-family:var(--m);font-size:.75rem;color:var(--mint)}
-.flow{display:grid;gap:.55rem}
-.node{display:flex;align-items:center;gap:.9rem;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;position:relative;transition:transform .25s,border-color .25s,background .25s}
+.case p{color:var(--dim);margin-bottom:.9rem}.stack{font-family:var(--m);font-size:.75rem;color:var(--mint)}
+.flow{display:grid;gap:.6rem}
+.node{display:flex;align-items:center;gap:.9rem;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;position:relative;opacity:.35;transform:translateX(18px);transition:opacity .5s,transform .5s,border-color .4s,background .4s}
+.flow.on .node{opacity:1;transform:none;transition-delay:calc(var(--i)*.28s)}
+.flow.on .node{border-color:color-mix(in srgb,var(--lilac) 55%,var(--line))}
 .node b{font-family:var(--m);font-size:.72rem;color:var(--bg);background:var(--lilac);border-radius:6px;padding:.1rem .45rem;flex:none}
-.node:nth-child(2) b{background:var(--peach)}.node:nth-child(3) b{background:var(--mint)}.node:nth-child(4) b{background:var(--rose)}.node:nth-child(5) b{background:var(--lilac)}
+.node:nth-child(2) b{background:var(--peach)}.node:nth-child(3) b{background:var(--mint)}.node:nth-child(4) b{background:var(--rose)}
 .node small{display:block;color:var(--dim);font-size:.82rem;line-height:1.35}
-.node:not(:last-child)::after{content:"";position:absolute;left:1.75rem;bottom:-.58rem;width:2px;height:.58rem;background:var(--lilac)}
-.case:hover .node,.case:focus-within .node{border-color:var(--lilac)}
-.node:hover{transform:translateX(8px);background:#352a63}
+.node:not(:last-child)::after{content:"";position:absolute;left:1.75rem;top:100%;width:2px;height:.6rem;background:linear-gradient(var(--lilac),transparent)}
+.node:not(:last-child)::before{content:"";position:absolute;left:1.62rem;top:100%;width:8px;height:8px;border-radius:50%;background:var(--mint);opacity:0}
+.flow.on .node:not(:last-child)::before{animation:drip 2.4s calc(var(--i)*.28s + 1s) infinite}
+@keyframes drip{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(.6rem);opacity:0}}
 
-/* journey */
-.path{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.path,.tools,.creds{display:grid;gap:1.2rem}.path,.tools{grid-template-columns:repeat(3,1fr)}.creds{grid-template-columns:repeat(4,1fr)}
+.step,.tool,.cred{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;transition:transform .25s,border-color .25s}
+.step:hover,.tool:hover,.cred:hover{transform:translateY(-5px);border-color:var(--lilac)}
 .step.now{border-color:var(--mint)}
-.step .when{font-family:var(--m);font-size:.75rem;color:var(--peach)}
-.step h3{font-size:1.05rem;margin:.3rem 0 .15rem;line-height:1.3}
-.step .where{color:var(--dim);font-size:.9rem;margin-bottom:.7rem}
+.when{font-family:var(--m);font-size:.75rem;color:var(--peach)}
+.step h3{font-size:1.05rem;margin:.3rem 0 .15rem;line-height:1.3}.where{color:var(--dim);font-size:.9rem;margin-bottom:.7rem}
 .step ul{padding-left:1.05rem;color:var(--dim);font-size:.93rem;display:grid;gap:.35rem}
-
-/* toolbox */
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem}
-.tool h3{font-family:var(--d);font-size:.98rem;margin-bottom:.7rem}
-.tool div{display:flex;flex-wrap:wrap;gap:.4rem}
-.tool span{font-family:var(--m);font-size:.74rem;background:var(--card2);border-radius:6px;padding:.2rem .55rem;color:var(--text)}
-.tool span.lite{color:var(--dim)}
-.note{color:var(--dim);font-size:.88rem;margin-top:1rem}
-
-.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.cred{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:1.3rem}
+.tool h3{font-family:var(--d);font-size:.98rem;margin-bottom:.7rem}.tool div{display:flex;flex-wrap:wrap;gap:.4rem}
+.tool span{font-family:var(--m);font-size:.74rem;background:var(--card2);border-radius:6px;padding:.2rem .55rem}.tool span.lite{color:var(--dim)}
 .cred b{display:block;line-height:1.35;margin-bottom:.3rem}.cred span{color:var(--dim);font-size:.88rem}
 
 .contact{background:linear-gradient(120deg,#3b2c7a,#5a3c7d 60%,#7a4a6f);border-radius:24px;padding:3rem 2.2rem;margin-bottom:3rem}
-.contact h2{margin-bottom:1rem}
-.mail{font-family:var(--d);font-weight:800;font-size:clamp(1.05rem,3.6vw,2rem);letter-spacing:-.03em;word-break:break-all;display:block;margin-bottom:1.3rem}
+.mail{font-family:var(--d);font-weight:800;font-size:clamp(1.05rem,3.6vw,2rem);letter-spacing:-.03em;word-break:break-all;display:block;margin:.8rem 0 1.3rem}
 .facts{display:grid;gap:.35rem;color:#eadfff}.facts b{display:inline-block;min-width:6.5rem}
+.copy-btn{font-family:var(--b);font-weight:700;border:0;border-radius:99px;padding:.55rem 1.1rem;background:var(--text);color:#2b1d55;cursor:pointer;margin-bottom:1.4rem}
 footer{padding:1.5rem 0 3rem;color:var(--dim);font-size:.88rem}
 
-@media (max-width:900px){
- .hero,.case,.case:nth-of-type(even){grid-template-columns:1fr}.case:nth-of-type(even) .copy{order:0}
- .path,.tools{grid-template-columns:1fr}.creds{grid-template-columns:repeat(2,1fr)}.links a:nth-child(n+3){display:none}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.node{transition:none}}
+dialog{margin:12vh auto auto;width:min(560px,92vw);background:var(--card);color:var(--text);border:1px solid var(--lilac);border-radius:16px;padding:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(10,6,24,.7);backdrop-filter:blur(4px)}
+#q{width:100%;padding:1.1rem 1.3rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;outline:none}
+#res{list-style:none;max-height:50vh;overflow:auto;padding:.4rem}
+#res li button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:.6rem .9rem;border-radius:8px;font:inherit;cursor:pointer;display:flex;justify-content:space-between}
+#res li button:hover,#res li button.sel{background:var(--card2)}#res small{color:var(--dim);font-family:var(--m)}
+
+@media (max-width:900px){.hero,.case,.case:nth-of-type(even),.dash{grid-template-columns:1fr}.case:nth-of-type(even) .copy{order:0}.path,.tools{grid-template-columns:1fr}.creds{grid-template-columns:repeat(2,1fr)}.links{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv,.node{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="bar"></div>
+<canvas id="net" aria-hidden="true"></canvas>
+
 <nav class="top"><div class="w">
   <a class="logo" href="#top">Durga Shankar</a>
-  <div class="links"><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#toolbox">Toolbox</a><a href="#credentials">Credentials</a></div>
-  <a class="hire" href="#contact">Get in touch</a>
+  <div class="links"><a href="#live">Live demo</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#toolbox">Toolbox</a><a href="#contact">Contact</a></div>
+  <button class="kbd" id="open" type="button" aria-label="Open command menu">Jump to… Ctrl K</button>
 </div></nav>
 
 <main id="top">
 <div class="w hero">
   <div>
+    <div class="role" id="role" aria-hidden="true"></div>
     <h1>I make Linux infrastructure <span>reliable</span> and easy to run.</h1>
     <p class="lede">Hi, I'm Durga Shankar Gonthina, a Technical Support Engineer at iOPEX Technologies in Chennai. I support client servers on AWS, and I come from incident response, Bash automation and vulnerability scanning at Atos | Syntel.</p>
-    <div class="chips"><span class="chip">RHEL</span><span class="chip">Ubuntu</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Bash</span><span class="chip">ServiceNow</span><span class="chip">Nessus</span><span class="chip">Nmap</span></div>
+    <a class="btn" href="#live">Try the live demo</a><a class="btn g" href="#contact">Get in touch</a><br>
     <div class="status"><span class="dot"></span>Employed, and open to new roles across India</div>
   </div>
   <div class="term" aria-label="Interactive terminal about Durga Shankar">
@@ -128,95 +155,102 @@ footer{padding:1.5rem 0 3rem;color:var(--dim);font-size:.88rem}
   </div>
 </div>
 
+<section id="live"><div class="w">
+  <h2 class="rv">Run an incident yourself</h2>
+  <p class="sub rv">This is a simulation I built to show how I work a Level 1 incident. The numbers are random and no real server is involved. Press the red button, then follow the steps in order.</p>
+  <div class="dash rv">
+    <div class="panel">
+      <h3>prod-linux-01 <span class="pill sim">simulated</span> <span class="pill" id="state">healthy</span></h3>
+      <div class="g"><div class="gh"><span>CPU</span><span id="cv">0%</span></div><div class="gt"><div class="gf" id="cf"></div></div></div>
+      <div class="g"><div class="gh"><span>Memory</span><span id="mv">0%</span></div><div class="gt"><div class="gf" id="mf"></div></div></div>
+      <div class="g"><div class="gh"><span>Disk /var</span><span id="dv">0%</span></div><div class="gt"><div class="gf" id="df"></div></div></div>
+      <div class="acts">
+        <button id="trig" type="button">Trigger memory incident</button>
+        <button id="s1" type="button" disabled>1 Triage</button>
+        <button id="s2" type="button" disabled>2 Find the cause</button>
+        <button id="s3" type="button" disabled>3 Fix or escalate</button>
+        <button id="s4" type="button" disabled>4 Document</button>
+      </div>
+    </div>
+    <div class="panel"><h3>Incident log</h3><div id="tick" role="log" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
 <section id="projects"><div class="w">
-  <h2>Work I can walk you through</h2>
-  <p class="sub">Four areas I've worked in. Hover over a step to follow the flow. Client details from Atos | Syntel are confidential, so these show the method, not the data.</p>
+  <h2 class="rv">Work I can walk you through</h2>
+  <p class="sub rv">Four areas I've worked in. Client details from Atos | Syntel are confidential, so these show the method, not the data.</p>
 
-  <article class="case">
-    <div class="copy"><div class="tag">Atos | Syntel, Level 1</div><h3>Incident monitoring and response</h3>
-    <p>First responder for enterprise Linux servers. I watched health signals, opened incidents, found the cause and handed over cleanly.</p><div class="stack">RHEL, Ubuntu, ServiceNow, log analysis</div></div>
+  <article class="case rv"><div class="copy"><div class="tag">Atos | Syntel, Level 1</div><h3>Incident monitoring and response</h3><p>First responder for enterprise Linux servers: I watched health signals, opened incidents, found the cause and handed over cleanly.</p><div class="stack">RHEL, Ubuntu, ServiceNow, log analysis</div></div>
     <div class="flow">
-      <div class="node"><b>1</b><div>Detect<small>CPU, memory, disk and network thresholds</small></div></div>
-      <div class="node"><b>2</b><div>Triage<small>Create and prioritise the ServiceNow incident</small></div></div>
-      <div class="node"><b>3</b><div>Find the cause<small>Logs, OS, network and file system checks</small></div></div>
-      <div class="node"><b>4</b><div>Escalate or fix<small>Resolve, or pass to L2 and L3 with full notes</small></div></div>
-      <div class="node"><b>5</b><div>Document<small>Update SOPs and runbooks</small></div></div>
-    </div>
-  </article>
+      <div class="node" style="--i:0"><b>1</b><div>Detect<small>CPU, memory, disk and network thresholds</small></div></div>
+      <div class="node" style="--i:1"><b>2</b><div>Triage<small>Create and prioritise the ServiceNow incident</small></div></div>
+      <div class="node" style="--i:2"><b>3</b><div>Find the cause<small>Logs, OS, network and file system checks</small></div></div>
+      <div class="node" style="--i:3"><b>4</b><div>Escalate or fix<small>Resolve, or pass to L2 and L3 with full notes</small></div></div>
+      <div class="node" style="--i:4"><b>5</b><div>Document<small>Update SOPs and runbooks</small></div></div>
+    </div></article>
 
-  <article class="case">
-    <div class="copy"><div class="tag">Atos | Syntel</div><h3>Bash automation for admin tasks</h3>
-    <p>Scripts and cron jobs that replaced repeated manual checks on busy servers.</p><div class="stack">Bash, cron, Linux</div></div>
+  <article class="case rv"><div class="copy"><div class="tag">Atos | Syntel</div><h3>Bash automation for admin tasks</h3><p>Scripts and cron jobs that replaced repeated manual checks on busy servers.</p><div class="stack">Bash, cron, Linux</div></div>
     <div class="flow">
-      <div class="node"><b>cron</b><div>Schedule<small>Runs on a fixed timetable</small></div></div>
-      <div class="node"><b>sh</b><div>Check<small>Disk space and user accounts</small></div></div>
-      <div class="node"><b>clean</b><div>Tidy<small>Log cleanup and storage health checks</small></div></div>
-      <div class="node"><b>alert</b><div>Flag<small>Suspicious activity raised for review</small></div></div>
-    </div>
-  </article>
+      <div class="node" style="--i:0"><b>cron</b><div>Schedule<small>Runs on a fixed timetable</small></div></div>
+      <div class="node" style="--i:1"><b>sh</b><div>Check<small>Disk space and user accounts</small></div></div>
+      <div class="node" style="--i:2"><b>clean</b><div>Tidy<small>Log cleanup and storage health checks</small></div></div>
+      <div class="node" style="--i:3"><b>alert</b><div>Flag<small>Suspicious activity raised for review</small></div></div>
+    </div></article>
 
-  <article class="case">
-    <div class="copy"><div class="tag">Atos | Syntel</div><h3>Vulnerability scanning and patching</h3>
-    <p>Found what was exposed, ranked what mattered, and supported the patch cycle.</p><div class="stack">Nessus, Nmap, patch management</div></div>
+  <article class="case rv"><div class="copy"><div class="tag">Atos | Syntel</div><h3>Vulnerability scanning and patching</h3><p>Found what was exposed, ranked what mattered, and supported the patch cycle.</p><div class="stack">Nessus, Nmap, patch management</div></div>
     <div class="flow">
-      <div class="node"><b>nmap</b><div>Discover<small>Which hosts and services are up</small></div></div>
-      <div class="node"><b>nessus</b><div>Scan<small>Vulnerability assessment on Linux hosts</small></div></div>
-      <div class="node"><b>CVE</b><div>Triage<small>Rank findings by risk</small></div></div>
-      <div class="node"><b>patch</b><div>Remediate<small>Support patch cycles and security updates</small></div></div>
-    </div>
-  </article>
+      <div class="node" style="--i:0"><b>nmap</b><div>Discover<small>Which hosts and services are up</small></div></div>
+      <div class="node" style="--i:1"><b>nessus</b><div>Scan<small>Vulnerability assessment on Linux hosts</small></div></div>
+      <div class="node" style="--i:2"><b>CVE</b><div>Triage<small>Rank findings by risk</small></div></div>
+      <div class="node" style="--i:3"><b>patch</b><div>Remediate<small>Support patch cycles and security updates</small></div></div>
+    </div></article>
 
-  <article class="case">
-    <div class="copy"><div class="tag">Self-directed labs</div><h3>AWS operations and Linux guides</h3>
-    <p>Hands-on cloud practice, plus written reference guides I use myself.</p><div class="stack">AWS IAM, EC2, S3, EBS, Auto Scaling</div></div>
+  <article class="case rv"><div class="copy"><div class="tag">Self-directed labs</div><h3>AWS operations and Linux guides</h3><p>Hands-on cloud practice, plus written reference guides I use myself.</p><div class="stack">AWS IAM, EC2, S3, EBS, Auto Scaling</div></div>
     <div class="flow">
-      <div class="node"><b>IAM</b><div>Access<small>Policies, roles and least privilege</small></div></div>
-      <div class="node"><b>EC2</b><div>Compute<small>Instances, security groups, Elastic IP</small></div></div>
-      <div class="node"><b>EBS/S3</b><div>Storage<small>Volumes and bucket access controls</small></div></div>
-      <div class="node"><b>ASG</b><div>Scale<small>Auto Scaling and load balancing</small></div></div>
-    </div>
-  </article>
+      <div class="node" style="--i:0"><b>IAM</b><div>Access<small>Policies, roles and least privilege</small></div></div>
+      <div class="node" style="--i:1"><b>EC2</b><div>Compute<small>Instances, security groups, Elastic IP</small></div></div>
+      <div class="node" style="--i:2"><b>EBS/S3</b><div>Storage<small>Volumes and bucket access controls</small></div></div>
+      <div class="node" style="--i:3"><b>ASG</b><div>Scale<small>Auto Scaling and load balancing</small></div></div>
+    </div></article>
 </div></section>
 
 <section id="journey"><div class="w">
-  <h2>How I got here</h2>
-  <p class="sub">Linux support, then a deliberate break to build cloud and security skills, then back into production work.</p>
+  <h2 class="rv">How I got here</h2>
+  <p class="sub rv">Linux support, then a deliberate break to build cloud and security skills, then back into production work.</p>
   <div class="path">
-    <div class="step"><div class="when">Aug 2022 to Jul 2023</div><h3>Associate Consultant, Linux Administration &amp; Monitoring</h3><div class="where">Atos | Syntel, Chennai</div>
-      <ul><li>Monitored RHEL and Ubuntu servers and kept to SLAs.</li><li>Handled ServiceNow incidents and root-cause analysis.</li><li>Managed users, permissions, scans and Bash automation.</li></ul></div>
-    <div class="step"><div class="when">Aug 2023 to Apr 2026</div><h3>Career break: upskilling</h3><div class="where">Self-directed</div>
-      <ul><li>Edureka Cyber Security Master Program.</li><li>CompTIA Security+ and Azure AZ-900.</li><li>AWS labs and Linux reference guides.</li></ul></div>
-    <div class="step now"><div class="when">May 2026 to now</div><h3>Technical Support Engineer</h3><div class="where">iOPEX Technologies, Chennai</div>
-      <ul><li>Linux and server support for client infrastructure on AWS.</li><li>Fix connectivity and performance issues to keep systems up.</li></ul></div>
+    <div class="step rv"><div class="when">Aug 2022 to Jul 2023</div><h3>Associate Consultant, Linux Administration &amp; Monitoring</h3><div class="where">Atos | Syntel, Chennai</div><ul><li>Monitored RHEL and Ubuntu servers and kept to SLAs.</li><li>Handled ServiceNow incidents and root-cause analysis.</li><li>Managed users, permissions, scans and Bash automation.</li></ul></div>
+    <div class="step rv"><div class="when">Aug 2023 to Apr 2026</div><h3>Career break: upskilling</h3><div class="where">Self-directed</div><ul><li>Edureka Cyber Security Master Program.</li><li>CompTIA Security+ and Azure AZ-900.</li><li>AWS labs and Linux reference guides.</li></ul></div>
+    <div class="step now rv"><div class="when">May 2026 to now</div><h3>Technical Support Engineer</h3><div class="where">iOPEX Technologies, Chennai</div><ul><li>Linux and server support for client infrastructure on AWS.</li><li>Fix connectivity and performance issues to keep systems up.</li></ul></div>
   </div>
 </div></section>
 
 <section id="toolbox"><div class="w">
-  <h2>Toolbox</h2>
-  <p class="sub">Dimmer tags are tools I know at a working or conceptual level, not daily-driver depth.</p>
+  <h2 class="rv">Toolbox</h2>
+  <p class="sub rv">Dimmer tags are tools I know at a working or conceptual level, not daily-driver depth.</p>
   <div class="tools">
-    <div class="tool"><h3>Linux</h3><div><span>RHEL</span><span>Ubuntu</span><span>systemd</span><span>LVM</span><span>Users and permissions</span><span>Process monitoring</span><span class="lite">SELinux</span></div></div>
-    <div class="tool"><h3>Incidents and monitoring</h3><div><span>ServiceNow</span><span>Log analysis</span><span>Threshold alerting</span><span>SOPs and runbooks</span><span class="lite">Nagios</span><span class="lite">Datadog</span><span class="lite">SolarWinds</span></div></div>
-    <div class="tool"><h3>Scripting</h3><div><span>Bash</span><span>cron</span><span>Log automation</span><span class="lite">Python</span><span class="lite">Jenkins</span><span class="lite">Perforce</span></div></div>
-    <div class="tool"><h3>Cloud</h3><div><span>AWS EC2</span><span>S3</span><span>EBS</span><span>IAM</span><span>Elastic IP</span><span>Auto Scaling</span><span>Load Balancer</span><span class="lite">Azure</span></div></div>
-    <div class="tool"><h3>Security</h3><div><span>Nessus</span><span>Nmap</span><span>Patch management</span><span>Access controls</span><span class="lite">Microsoft Defender</span></div></div>
-    <div class="tool"><h3>Networking and OS</h3><div><span>TCP/IP</span><span>Host discovery</span><span>Network troubleshooting</span><span class="lite">Windows Server</span><span class="lite">Windows desktop</span></div></div>
+    <div class="tool rv"><h3>Linux</h3><div><span>RHEL</span><span>Ubuntu</span><span>systemd</span><span>LVM</span><span>Users and permissions</span><span>Process monitoring</span><span class="lite">SELinux</span></div></div>
+    <div class="tool rv"><h3>Incidents and monitoring</h3><div><span>ServiceNow</span><span>Log analysis</span><span>Threshold alerting</span><span>SOPs and runbooks</span><span class="lite">Nagios</span><span class="lite">Datadog</span><span class="lite">SolarWinds</span></div></div>
+    <div class="tool rv"><h3>Scripting</h3><div><span>Bash</span><span>cron</span><span>Log automation</span><span class="lite">Python</span><span class="lite">Jenkins</span><span class="lite">Perforce</span></div></div>
+    <div class="tool rv"><h3>Cloud</h3><div><span>AWS EC2</span><span>S3</span><span>EBS</span><span>IAM</span><span>Elastic IP</span><span>Auto Scaling</span><span>Load Balancer</span><span class="lite">Azure</span></div></div>
+    <div class="tool rv"><h3>Security</h3><div><span>Nessus</span><span>Nmap</span><span>Patch management</span><span>Access controls</span><span class="lite">Microsoft Defender</span></div></div>
+    <div class="tool rv"><h3>Networking and OS</h3><div><span>TCP/IP</span><span>Host discovery</span><span>Network troubleshooting</span><span class="lite">Windows Server</span><span class="lite">Windows desktop</span></div></div>
   </div>
 </div></section>
 
 <section id="credentials"><div class="w">
-  <h2>Credentials</h2><p class="sub">&nbsp;</p>
-  <div class="creds">
-    <div class="cred"><b>CompTIA Security+</b><span>SY0-701</span></div>
-    <div class="cred"><b>Microsoft Azure Fundamentals</b><span>AZ-900</span></div>
-    <div class="cred"><b>Cyber Security Professional Master Program</b><span>Edureka</span></div>
-    <div class="cred"><b>B.Tech, Electrical and Electronics Engineering</b><span>KIET, JNTUK, 2022</span></div>
+  <h2 class="rv">Credentials</h2>
+  <div class="creds" style="margin-top:2rem">
+    <div class="cred rv"><b>CompTIA Security+</b><span>SY0-701</span></div>
+    <div class="cred rv"><b>Microsoft Azure Fundamentals</b><span>AZ-900</span></div>
+    <div class="cred rv"><b>Cyber Security Professional Master Program</b><span>Edureka</span></div>
+    <div class="cred rv"><b>B.Tech, Electrical and Electronics Engineering</b><span>KIET, JNTUK, 2022</span></div>
   </div>
 </div></section>
 
-<div class="w"><section class="contact" id="contact">
+<div class="w"><section class="contact rv" id="contact">
   <h2>Let's talk</h2>
   <a class="mail" href="mailto:durgashankarrgonthina@gmail.com">durgashankarrgonthina@gmail.com</a>
+  <button class="copy-btn" id="copy" type="button">Copy email</button>
   <div class="facts">
     <div><b>Phone</b><a href="tel:+919381438681">+91 93814 38681</a></div>
     <div><b>Based in</b>Chennai, Tamil Nadu and Kakinada, Andhra Pradesh</div>
@@ -226,31 +260,106 @@ footer{padding:1.5rem 0 3rem;color:var(--dim);font-size:.88rem}
 </main>
 <div class="w"><footer>Durga Shankar Gonthina, Linux and cloud infrastructure, Chennai.</footer></div>
 
+<dialog id="pal" aria-label="Command menu">
+  <input id="q" placeholder="Jump to a section or action…" autocomplete="off" aria-label="Search">
+  <ul id="res"></ul>
+</dialog>
+
 <script>
 (function(){
-  var out=document.getElementById('out'),f=document.getElementById('f'),inp=document.getElementById('cmd'),tr=document.getElementById('try');
-  var C={
-    whoami:["Durga Shankar Gonthina","Technical Support Engineer, iOPEX Technologies, Chennai","Linux, AWS, incident response, Bash, security scanning"],
-    skills:["linux    RHEL, Ubuntu, systemd, LVM, permissions","cloud    AWS EC2, S3, EBS, IAM, Auto Scaling; Azure","scripts  Bash, cron; Python (foundational)","security Nessus, Nmap, patch management","tickets  ServiceNow, SOPs, runbooks"],
-    experience:["2026-05 to now   Technical Support Engineer, iOPEX","2023-08 to 2026-04  Upskilling (cloud, Linux, security)","2022-08 to 2023-07  Associate Consultant, Atos | Syntel"],
-    projects:["1. Incident monitoring and response","2. Bash automation for admin tasks","3. Vulnerability scanning and patching","4. AWS labs and Linux guides","Scroll to 'Work I can walk you through' for each flow."],
-    certs:["CompTIA Security+ (SY0-701)","Microsoft Azure Fundamentals (AZ-900)","Edureka Cyber Security Professional Master Program"],
-    contact:["email  durgashankarrgonthina@gmail.com","phone  +91 93814 38681","where  Chennai / Kakinada, open to relocate in India"]
-  };
-  C.help=["Commands: "+Object.keys(C).concat(["clear"]).join(", ")];
-  function line(t,c){var d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight}
-  function run(v){
-    v=v.trim().toLowerCase();if(!v)return;
-    line("$ "+v,"p");
-    if(v==="clear"){out.textContent="";return}
-    if(Object.prototype.hasOwnProperty.call(C,v)){C[v].forEach(function(t){line(t)})}
-    else{line("command not found: "+v+". Type help.","h")}
-  }
-  f.addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value=""});
-  ["whoami","skills","experience","projects","certs","contact"].forEach(function(n){
-    var b=document.createElement('button');b.type="button";b.textContent=n;b.addEventListener('click',function(){run(n)});tr.appendChild(b)});
-  line("Welcome. Type help, or tap a command below.","d");
-  run("whoami");
+var $=function(s){return document.querySelector(s)};
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* scroll progress + active nav */
+var bar=$('#bar');
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
+var links={};document.querySelectorAll('.links a').forEach(function(a){links[a.getAttribute('href')]=a});
+var secObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove('act')});var l=links['#'+e.target.id];if(l)l.classList.add('act')}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){secObs.observe(s)});
+
+/* reveal + flow activation */
+var rvObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var fl=e.target.querySelector('.flow');if(fl)fl.classList.add('on');rvObs.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){rvObs.observe(el)});
+
+/* typing role */
+var roles=['Linux Support Engineer','Incident Responder','Bash Automation','AWS Operations'],ri=0,ci=0,del=false,rl=$('#role');
+function typeRole(){var t=roles[ri];if(calm){rl.textContent=t;return}
+ ci+=del?-1:1;rl.textContent=t.slice(0,ci);
+ if(!del&&ci===t.length){del=true;return setTimeout(typeRole,1600)}
+ if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+ setTimeout(typeRole,del?35:70)}
+typeRole();
+
+/* 3D tilt on case cards */
+if(!calm&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.case').forEach(function(c){
+ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(1100px) rotateY('+(x*3)+'deg) rotateX('+(-y*3)+'deg)'});
+ c.addEventListener('pointerleave',function(){c.style.transform=''})})}
+
+/* network canvas */
+var cv=$('#net'),cx=cv.getContext('2d'),W,H,pts=[],mouse={x:-999,y:-999},run=true;
+function size(){var r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+ var n=Math.min(70,Math.floor(W*H/22000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3})}
+function draw(){cx.clearRect(0,0,W,H);
+ for(var i=0;i<pts.length;i++){var p=pts[i];if(!calm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  var dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);if(d<120){p.x+=dx/d*1.2;p.y+=dy/d*1.2}}
+  cx.fillStyle='rgba(183,168,255,.55)';cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fill();
+  for(var j=i+1;j<pts.length;j++){var q=pts[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<140){cx.strokeStyle='rgba(183,168,255,'+(.16*(1-dd/140))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}}
+ if(run&&!calm)requestAnimationFrame(draw)}
+size();draw();addEventListener('resize',function(){size();if(calm)draw()});
+addEventListener('pointermove',function(e){mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)draw()});
+
+/* terminal */
+var out=$('#out'),f=$('#f'),inp=$('#cmd'),tr=$('#try');
+var C={whoami:["Durga Shankar Gonthina","Technical Support Engineer, iOPEX Technologies, Chennai","Linux, AWS, incident response, Bash, security scanning"],
+skills:["linux    RHEL, Ubuntu, systemd, LVM, permissions","cloud    AWS EC2, S3, EBS, IAM, Auto Scaling; Azure","scripts  Bash, cron; Python (foundational)","security Nessus, Nmap, patch management","tickets  ServiceNow, SOPs, runbooks"],
+experience:["2026-05 to now       Technical Support Engineer, iOPEX","2023-08 to 2026-04  Upskilling (cloud, Linux, security)","2022-08 to 2023-07  Associate Consultant, Atos | Syntel"],
+projects:["1. Incident monitoring and response","2. Bash automation for admin tasks","3. Vulnerability scanning and patching","4. AWS labs and Linux guides"],
+certs:["CompTIA Security+ (SY0-701)","Microsoft Azure Fundamentals (AZ-900)","Edureka Cyber Security Professional Master Program"],
+contact:["email  durgashankarrgonthina@gmail.com","phone  +91 93814 38681","where  Chennai / Kakinada, open to relocate in India"]};
+C.help=["Commands: "+Object.keys(C).concat(['clear']).join(', ')];
+function line(t,c){var d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.appendChild(d);out.scrollTop=out.scrollHeight}
+function runCmd(v){v=v.trim().toLowerCase();if(!v)return;line('$ '+v,'p');if(v==='clear'){out.textContent='';return}
+ if(Object.prototype.hasOwnProperty.call(C,v))C[v].forEach(function(t){line(t)});else line('command not found: '+v+'. Type help.','h')}
+f.addEventListener('submit',function(e){e.preventDefault();runCmd(inp.value);inp.value=''});
+['whoami','skills','experience','projects','certs','contact'].forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',function(){runCmd(n)});tr.appendChild(b)});
+line('Welcome. Type help, or tap a command below.','d');runCmd('whoami');
+
+/* incident simulator */
+var S={cpu:32,mem:48,dsk:57,inc:false,step:0},ids=['c','m','d'],keys=['cpu','mem','dsk'],tick=$('#tick'),st=$('#state');
+function lg(t,c){var d=document.createElement('div');if(c)d.className=c;d.textContent=new Date().toLocaleTimeString([], {hour12:false})+'  '+t;tick.appendChild(d);tick.scrollTop=tick.scrollHeight}
+function paint(){keys.forEach(function(k,i){var v=Math.round(S[k]),fl=$('#'+ids[i]+'f');$('#'+ids[i]+'v').textContent=v+'%';fl.style.width=v+'%';fl.className='gf'+(v>=90?' b':v>=75?' w':'')});
+ st.textContent=S.inc?(S.step>=4?'resolved':'incident open'):'healthy';st.className='pill'+(S.inc&&S.step<4?' bad':'')}
+function jit(v,lo,hi){return Math.max(lo,Math.min(hi,v+(Math.random()-.5)*5))}
+setInterval(function(){if(document.hidden)return;S.cpu=jit(S.cpu,20,55);S.dsk=jit(S.dsk,55,60);if(!S.inc)S.mem=jit(S.mem,40,58);else if(S.step<3)S.mem=jit(S.mem,90,96);paint()},1300);
+function btns(){for(var i=1;i<=4;i++)$('#s'+i).disabled=!(S.inc&&S.step===i-1);$('#trig').disabled=S.inc&&S.step<4}
+$('#trig').addEventListener('click',function(){S.inc=true;S.step=0;S.mem=93;tick.textContent='';lg('ALERT: memory above 90% threshold on prod-linux-01','e');lg('Next: triage the incident.','i');btns();paint()});
+var acts=[
+ function(){lg('Incident created, priority set to P2 based on service impact.','i')},
+ function(){lg('Checked top, free -m and /var/log/messages: one process holding most memory.','i');lg('Cause identified: runaway process after a scheduled job.','o')},
+ function(){S.mem=52;lg('Restarted the service within runbook limits. Memory back to normal.','o');lg('If it recurred, escalate to L2 with these notes.','i')},
+ function(){lg('Incident closed. Runbook updated with the check order and threshold.','o');S.inc=true}];
+[1,2,3,4].forEach(function(n){$('#s'+n).addEventListener('click',function(){acts[n-1]();S.step=n;btns();paint()})});
+btns();paint();
+
+/* copy email */
+$('#copy').addEventListener('click',function(){var b=this,t='durgashankarrgonthina@gmail.com';
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Select and copy the email above'});
+ setTimeout(function(){b.textContent='Copy email'},2200)});
+
+/* command palette */
+var pal=$('#pal'),q=$('#q'),res=$('#res'),sel=0,items=[
+ ['Live incident demo','#live'],['Projects','#projects'],['Career journey','#journey'],['Toolbox','#toolbox'],['Credentials','#credentials'],['Contact','#contact'],['Send an email','mailto:durgashankarrgonthina@gmail.com'],['Call','tel:+919381438681']];
+function render(){var t=q.value.toLowerCase(),list=items.filter(function(i){return i[0].toLowerCase().indexOf(t)>-1});if(sel>=list.length)sel=0;res.textContent='';
+ list.forEach(function(it,i){var li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),sm=document.createElement('small');b.type='button';s.textContent=it[0];sm.textContent=it[1].charAt(0)==='#'?'section':'action';b.appendChild(s);b.appendChild(sm);if(i===sel)b.className='sel';
+  b.addEventListener('click',function(){go(it)});li.appendChild(b);res.appendChild(li)});res._l=list}
+function go(it){pal.close();if(it[1].charAt(0)==='#')location.hash=it[1];else location.href=it[1]}
+function openPal(){q.value='';sel=0;render();pal.showModal();q.focus()}
+$('#open').addEventListener('click',openPal);
+addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.open?pal.close():openPal()}});
+q.addEventListener('input',function(){sel=0;render()});
+q.addEventListener('keydown',function(e){var n=(res._l||[]).length;if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%n;render()}else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+n)%n;render()}else if(e.key==='Enter'&&n){e.preventDefault();go(res._l[sel])}});
+pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
 })();
 </script>
 </body>
